@@ -58,8 +58,7 @@ int get_input(int argc,char *const argv[],Input*input)
                 break;
             case 's':
                 input->s=1;
-                break;
-            //default     
+                break;    
        }
     }
     return optind;
@@ -182,10 +181,6 @@ void list_file(char *path,Input *input)
     struct dirent *dp;
     struct stat st;
     char fpath[4096];
-    // char perm[20];
-    // char uid_str[20];
-    // char gid_str[20];
-    // char time_str[100];
     int n=0;
     int cap=0;
     Entry*entry=NULL;
@@ -222,21 +217,6 @@ void list_file(char *path,Input *input)
             }
         }
     }
-    // for(int i=0;i<n;i++)
-    // {
-    //     if(input->i)
-    //     printf("%d ",(int)entry[i].st.st_ino);
-    //     if(input->s)
-    //     printf("%d ",(int)entry[i].st.st_blocks);
-    //     if(input->l)
-    //     {
-    //         get_permission(entry[i].st.st_mode,perm);
-    //         char*user=get_uid(uid_str,sizeof(uid_str),entry[i].st.st_uid);
-    //         char*group=get_gid(gid_str,sizeof(gid_str),entry[i].st.st_gid);
-    //         char*time=get_time(time_str,sizeof(time_str),entry[i].st.st_mtime);
-    //         printf("%s %ld %s %s %ld %s ",perm,entry[i].st.st_nlink,user,group,entry[i].st.st_size,time);
-    //     }
-    // }
     print(entry,n,input);
     if(input->R)
     {
