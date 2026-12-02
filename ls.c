@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<dirent.h>//处理文件和目录信息,DIR,
 #include<sys/stat.h>//stat()
-#include<stdlib.h>//getenv()
+#include<stdlib.h>
 #include<string.h>//strcoll()
 #include<unistd.h>//getopt()
 #include<pwd.h>//getpwuid()
@@ -126,7 +126,7 @@ void print(Entry*entry,int n,Input *input)
                 if(input->i)
                 printf("%d ",(int)entry[i].st.st_ino);
                 if(input->s)
-                printf("%d ",(int)entry[i].st.st_blocks);
+                printf("%d ",(int)entry[i].st.st_blocks/2);
                 get_permission(entry[i].st.st_mode,perm);
                 char*user=get_uid(uid_str,sizeof(uid_str),entry[i].st.st_uid);
                 char*group=get_gid(gid_str,sizeof(gid_str),entry[i].st.st_gid);
@@ -161,7 +161,7 @@ void print(Entry*entry,int n,Input *input)
             if(input->i)
             printf("%d ",(int)entry[m].st.st_ino);
             if(input->s)
-            printf("%d ",(int)entry[m].st.st_blocks);
+            printf("%d ",(int)entry[m].st.st_blocks/2);
             printf("%s%-*s%s",get_color(&entry[m].st),col_width,entry[m].file_name,"\033[0m");
         }
         printf("\n");
@@ -224,6 +224,7 @@ void list_file(char *path,Input *input)
        {
         if(strcmp(entry[i].file_name,".")==0 || strcmp(entry[i].file_name,"..")==0)
         continue;
+        printf("\n");
         if(!S_ISDIR(entry[i].st.st_mode))//判断是否为目录
         continue;
         char new_path[4096];
